@@ -1,0 +1,46 @@
+[
+  {
+    "id": 1,
+    "name": "Cool T-Shirt",
+    "price": 25,
+    "image": "https://picsum.photos/seed/1/400/300",
+    "category": "Apparel",
+    "reviews": [
+      {
+        "author": "John Doe",
+        "rating": 5,
+        "text": "Great shirt, very comfortable!"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Awesome Mug",
+    "price": 15,
+    "image": "https://picsum.photos/seed/2/400/300",
+    "category": "Kitchen",
+    "reviews": []
+  },
+  {
+    "id": 3,
+    "name": "Stylish Cap",
+    "price": 20,
+    "image": "https://picsum.photos/seed/3/400/300",
+    "category": "Apparel",
+    "reviews": [
+      {
+        "author": "Jane Smith",
+        "rating": 4,
+        "text": "Looks great, but a bit small."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Fancy Socks",
+    "price": 10,
+    "image": "https://picsum.photos/seed/4/400/300",
+    "category": "Apparel",
+    "reviews": []
+  }
+]

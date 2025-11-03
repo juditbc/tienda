@@ -1,0 +1,62 @@
+# Arquitectura del Proyecto: Vue Online Store
+
+## 1. Visión General
+
+Este documento describe la arquitectura de la aplicación "Vue Online Store", una tienda online simple construida con Vue.js. La aplicación está diseñada para ser renderizada en el servidor (SSR) para un mejor rendimiento y SEO, utilizando un servidor Express.js.
+
+## 2. Arquitectura Frontend
+
+### 2.1. Framework y Librerías Principales
+
+*   **Vue.js 3:** El framework principal para construir la interfaz de usuario. Se utiliza la Composition API para una lógica de componentes más organizada y reutilizable.
+*   **Vue Router 4:** Gestiona las rutas de la aplicación, permitiendo la navegación entre las diferentes páginas (Home, Productos, Carrito, etc.).
+*   **Pinia:** La solución de gestión de estado oficial para Vue.js. Se utiliza para gestionar el estado global de la aplicación, como los productos, el carrito de compras y la información del usuario.
+*   **Vite:** La herramienta de construcción del frontend, que proporciona un desarrollo rápido y un empaquetado optimizado para producción.
+
+### 2.2. Estructura de Directorios (`src`)
+
+*   `assets/`: Contiene los archivos estáticos, como los estilos CSS globales.
+*   `components/`: Contiene los componentes de Vue reutilizables que conforman la interfaz de usuario. Cada componente es responsable de una parte específica de la UI (ej. `Navbar.vue`, `ProductCard.vue`).
+*   `data/`: Almacena los datos de la aplicación en formato JSON (`products.json`, `blog.json`). En una aplicación real, estos datos provendrían de una API.
+*   `router/`: Define las rutas de la aplicación y su correspondiente componente.
+*   `stores/`: Contiene los "stores" de Pinia, que gestionan el estado de diferentes partes de la aplicación (ej. `products.js`, `cart.js`).
+*   `views/` (implícito en `components/`): Aunque no hay una carpeta `views` explícita, los componentes que actúan como páginas completas (ej. `Home.vue`, `ProductList.vue`) cumplen esta función.
+
+### 2.3. Flujo de Datos
+
+1.  **Inicio de la Aplicación:** `main.js` crea la instancia de la aplicación Vue, el router y Pinia.
+2.  **Renderizado de Vistas:** Vue Router renderiza el componente correspondiente a la URL actual.
+3.  **Gestión de Estado:** Los componentes interactúan con los stores de Pinia para obtener y modificar el estado de la aplicación (ej. añadir un producto al carrito).
+4.  **Reactividad:** Cuando el estado en un store de Pinia cambia, los componentes que dependen de ese estado se actualizan automáticamente.
+
+## 3. Arquitectura Backend (SSR)
+
+### 3.1. Framework
+
+*   **Express.js:** Un framework de Node.js minimalista que se utiliza para crear el servidor que renderiza la aplicación en el lado del servidor.
+
+### 3.2. Renderizado en el Servidor (SSR)
+
+*   `server.js`: El punto de entrada del servidor. Crea un servidor Express que utiliza Vite como middleware en desarrollo.
+*   `src/entry-server.js`: Contiene la lógica para renderizar la aplicación de Vue en el servidor. Exporta una función `render` que toma la URL de la solicitud y devuelve el HTML renderizado.
+*   `src/entry-client.js`: El punto de entrada del cliente. "Hidrata" el HTML renderizado por el servidor, lo que significa que toma el control del DOM y hace que la aplicación sea interactiva.
+
+### 3.3. Flujo de una Solicitud SSR
+
+1.  El usuario solicita una página.
+2.  El servidor Express recibe la solicitud.
+3.  Llama a la función `render` de `entry-server.js`.
+4.  `render` crea una instancia de la aplicación Vue, establece la ruta del router y renderiza la aplicación a una cadena HTML.
+5.  El servidor envía el HTML renderizado al cliente.
+6.  El cliente carga el JavaScript (`entry-client.js`).
+7.  Vue "hidrata" el HTML, añadiendo la interactividad.
+
+## 4. Estilos
+
+*   **Bootstrap 5:** Se utiliza como base para el sistema de grid y los componentes de UI básicos.
+*   **CSS Personalizado:** `src/assets/main.css` contiene estilos globales y variables CSS para personalizar la apariencia de la aplicación.
+*   **Estilos "Scoped":** La mayoría de los componentes de Vue utilizan estilos "scoped" (`<style scoped>`) para evitar que los estilos de un componente afecten a otros.
+
+## 5. Conclusión
+
+La arquitectura de "Vue Online Store" es moderna, robusta y escalable. La combinación de Vue 3, Pinia, Vue Router y Vite en el frontend, junto con un servidor Express.js para SSR, proporciona una base sólida para construir una aplicación de comercio electrónico de alto rendimiento.
